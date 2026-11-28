@@ -1,0 +1,22 @@
+@if (authService.sesionActiva()) {
+  <mat-toolbar color="primary" class="menu-toolbar">
+    <nav class="menu-links">
+      @for (item of menuItems; track item.route) {
+        <a mat-button [routerLink]="item.route" routerLinkActive="active-link">
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+    <span class="spacer"></span>
+    @if (authService.nombreActual()) {
+      <span class="user-name">{{ authService.nombreActual() }}</span>
+    }
+    <button mat-stroked-button type="button" (click)="cerrarSesion()">
+      Cerrar sesión
+    </button>
+  </mat-toolbar>
+}
+
+<main class="main-content">
+  <router-outlet />
+</main>

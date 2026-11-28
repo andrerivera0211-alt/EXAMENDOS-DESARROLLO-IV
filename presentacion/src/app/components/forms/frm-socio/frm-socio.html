@@ -1,0 +1,76 @@
+<h2 mat-dialog-title>{{ data.titulo }}</h2>
+
+<form [formRoot]="frmSocio">
+  <mat-dialog-content class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>ID Usuario</mat-label>
+      <input matInput [formField]="frmSocio.idUsuario" />
+      @if (frmSocio.idUsuario().invalid() && frmSocio.idUsuario().touched()) {
+        <mat-error>{{ frmSocio.idUsuario().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput [formField]="frmSocio.nombre" />
+      @if (frmSocio.nombre().invalid() && frmSocio.nombre().touched()) {
+        <mat-error>{{ frmSocio.nombre().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Primer Apellido</mat-label>
+      <input matInput [formField]="frmSocio.apellido1" />
+      @if (frmSocio.apellido1().invalid() && frmSocio.apellido1().touched()) {
+        <mat-error>{{ frmSocio.apellido1().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Segundo Apellido</mat-label>
+      <input matInput [formField]="frmSocio.apellido2" />
+      @if (frmSocio.apellido2().invalid() && frmSocio.apellido2().touched()) {
+        <mat-error>{{ frmSocio.apellido2().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Fecha de Nacimiento</mat-label>
+      <input matInput type="date" [formField]="frmSocio.fechaNac" />
+      @if (frmSocio.fechaNac().invalid() && frmSocio.fechaNac().touched()) {
+        <mat-error>{{ frmSocio.fechaNac().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Teléfono</mat-label>
+      <input matInput [formField]="frmSocio.telefono" />
+      @if (frmSocio.telefono().invalid() && frmSocio.telefono().touched()) {
+        <mat-error>{{ frmSocio.telefono().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Celular</mat-label>
+      <input matInput [formField]="frmSocio.celular" />
+      @if (frmSocio.celular().invalid() && frmSocio.celular().touched()) {
+        <mat-error>{{ frmSocio.celular().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Correo</mat-label>
+      <input matInput [formField]="frmSocio.correo" />
+      @if (frmSocio.correo().invalid() && frmSocio.correo().touched()) {
+        <mat-error>{{ frmSocio.correo().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" [mat-dialog-close]="undefined">Cancelar</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="frmSocio().invalid()">
+      Guardar
+    </button>
+  </mat-dialog-actions>
+</form>

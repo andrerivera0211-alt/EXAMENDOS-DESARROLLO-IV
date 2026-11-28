@@ -1,0 +1,84 @@
+<mat-card>
+  <mat-card-header class="header-row">
+    <mat-card-title>Socios</mat-card-title>
+    <button mat-raised-button color="primary" type="button" (click)="abrirNuevo()">
+      Nuevo Socio
+    </button>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="filter-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre</mat-label>
+        <input matInput [formField]="frmFiltro.nombre" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Primer Apellido</mat-label>
+        <input matInput [formField]="frmFiltro.apellido1" />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="button" (click)="cargarLista()">
+        Filtrar
+      </button>
+      <button mat-button type="button" (click)="limpiarFiltro()">Limpiar</button>
+    </div>
+
+    @if (registros().length === 0) {
+      <p class="empty-msg">No hay registros para mostrar.</p>
+    } @else {
+      <table mat-table [dataSource]="registros()" class="full-width">
+        <ng-container matColumnDef="idUsuario">
+          <th mat-header-cell *matHeaderCellDef>ID Usuario</th>
+          <td mat-cell *matCellDef="let row">{{ row.idUsuario }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let row">{{ row.nombre }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="apellido1">
+          <th mat-header-cell *matHeaderCellDef>Apellido 1</th>
+          <td mat-cell *matCellDef="let row">{{ row.apellido1 }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="apellido2">
+          <th mat-header-cell *matHeaderCellDef>Apellido 2</th>
+          <td mat-cell *matCellDef="let row">{{ row.apellido2 }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="fechaNac">
+          <th mat-header-cell *matHeaderCellDef>Fecha Nac.</th>
+          <td mat-cell *matCellDef="let row">{{ row.fechaNac }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="telefono">
+          <th mat-header-cell *matHeaderCellDef>Teléfono</th>
+          <td mat-cell *matCellDef="let row">{{ row.telefono || '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="celular">
+          <th mat-header-cell *matHeaderCellDef>Celular</th>
+          <td mat-cell *matCellDef="let row">{{ row.celular }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="correo">
+          <th mat-header-cell *matHeaderCellDef>Correo</th>
+          <td mat-cell *matCellDef="let row">{{ row.correo }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let row" class="actions-cell">
+            <button mat-button type="button" (click)="abrirEditar(row)">Editar</button>
+            <button mat-button color="warn" type="button" (click)="eliminar(row)">Eliminar</button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+      </table>
+    }
+  </mat-card-content>
+</mat-card>

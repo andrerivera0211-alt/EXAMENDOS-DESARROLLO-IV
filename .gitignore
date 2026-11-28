@@ -1,0 +1,9 @@
+﻿node_modules/
+.angular/
+dist/
+mysql/
+.github/
+*.zip
+
+db_password.txt
+MedicalAppointment-main/

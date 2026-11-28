@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>{{ data.titulo }}</h2>
+
+<form [formRoot]="frmAdmin">
+  <mat-dialog-content class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>ID Usuario</mat-label>
+      <input matInput [formField]="frmAdmin.idUsuario" />
+      @if (frmAdmin.idUsuario().invalid() && frmAdmin.idUsuario().touched()) {
+        <mat-error>{{ frmAdmin.idUsuario().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput [formField]="frmAdmin.nombre" />
+      @if (frmAdmin.nombre().invalid() && frmAdmin.nombre().touched()) {
+        <mat-error>{{ frmAdmin.nombre().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Correo</mat-label>
+      <input matInput [formField]="frmAdmin.correo" />
+      @if (frmAdmin.correo().invalid() && frmAdmin.correo().touched()) {
+        <mat-error>{{ frmAdmin.correo().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Dirección</mat-label>
+      <input matInput [formField]="frmAdmin.direccion" />
+      @if (frmAdmin.direccion().invalid() && frmAdmin.direccion().touched()) {
+        <mat-error>{{ frmAdmin.direccion().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" [mat-dialog-close]="undefined">Cancelar</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="frmAdmin().invalid()">
+      Guardar
+    </button>
+  </mat-dialog-actions>
+</form>
